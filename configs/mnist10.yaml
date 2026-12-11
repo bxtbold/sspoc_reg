@@ -1,0 +1,49 @@
+name: mnist10
+dataset: mnist
+classes: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+seeds: [42, 0, 1, 2, 3]
+split: {train: 6000, val: 2000, test: 2000}
+scale_unit: true
+data_cache_dir: data_cache
+pca_rank: 20
+sensor_budgets: [10, 20, 40, 80]
+n_random_draws: 5
+classifier: lda
+selection:
+  baseline_solver: equality_l1
+  refit_on_support: true
+  relaxed_lambda: 0.005
+  support_threshold: 1.0e-06
+  lda_shrinkage: 0.0001
+methods:
+  - name: full
+    kind: full
+  - name: random
+    kind: random
+  - name: sspoc
+    kind: sspoc
+    formulation: equality_l1
+    l1_penalty: 0.0
+  - name: sspoc_l1
+    kind: sspoc_l1
+    formulation: equality_l1
+    l1_penalty_grid: [0.0, 0.001, 0.01, 0.05, 0.1, 0.5]
+  - name: spatial_min_dist
+    kind: spatial_min_dist
+    base_formulation: equality_l1
+    d_min_grid: [0.0, 2.0]
+  - name: corr_pairwise
+    kind: corr_pairwise
+    lam: 0.005
+    n_restarts: 2
+    beta_grid: [0.0, 0.005, 0.02, 0.05]
+robustness:
+  k: 40
+  n_mc_trials: 3
+  corruptions:
+    gaussian_noise: [0.0, 0.1, 0.2, 0.35]
+    sensor_dropout: [0.0, 0.1, 0.25, 0.5]
+    patch_occlusion: [0, 4, 8, 12]
+    translation: [0.0, 1.0, 2.0, 3.0]
+    rotation: [0.0, 10.0, 20.0, 30.0]
+output_dir: outputs/mnist10_report/benchmark

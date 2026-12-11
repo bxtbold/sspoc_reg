@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Generated experiment outputs, dataset caches, and etc files
+outputs/
+data_cache/
+.DS_Store
+report/
