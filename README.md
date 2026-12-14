@@ -1,6 +1,6 @@
 # `sspoc-reg`: Regularized Sparse Sensor Placement Optimization for Classification
 
-`sspoc-reg` evaluates **Sparse Sensor Placement Optimization for Classification (SSPOC)**—PCA via SVD -> Fisher LDA -> convex $\ell_{2,1}$ sparse sensor placement -> downstream LDA / MLP classification—on 10-class **MNIST** and **Fashion-MNIST**, alongside three regularization extensions:
+`sspoc-reg` evaluates **Sparse Sensor Placement Optimization for Classification (SSPOC)** on 10-class **MNIST** and **Fashion-MNIST**. The pipeline runs PCA via SVD, Fisher LDA, convex $\ell_{2,1}$ sparse sensor placement, and downstream LDA or MLP classification, alongside three regularization extensions:
 
 - **SSPOC + L1** (`l1_penalty`): adds entrywise $\ell_1$ sparsity to the convex $\ell_{2,1}$ solve.
 - **Spatial Min-Dist** (`spatial_min_dist`): enforces a minimum 2D Euclidean pixel spacing $d_{\min}$ during greedy selection.
